@@ -1,0 +1,1 @@
+• Android 14/15 (One UI 7): Die stumme Status- & Pause-Benachrichtigung stellt sich beim versehentlichen Wegwischen oder nach „Alle löschen“ automatisch wieder her, solange der Schutz aktiv oder pausiert ist.

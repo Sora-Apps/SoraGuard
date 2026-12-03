@@ -1,0 +1,1 @@
+• Android 14/15 (One UI 7): Automatically restores the silent ongoing status & pause notification if accidentally swiped away or dismissed via "Clear all" while protection is active or paused.

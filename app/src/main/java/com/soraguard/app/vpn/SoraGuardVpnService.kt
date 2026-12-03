@@ -232,6 +232,27 @@ class SoraGuardVpnService : VpnService() {
                 serviceScope.launch { startOrRestartVpn() }
                 return START_STICKY
             }
+            ACTION_RESTORE_NOTIFICATION -> {
+                val status = VpnStateHolder.state.value.status
+                if (vpnInterface != null && (status == ProtectionStatus.RUNNING || status == ProtectionStatus.PAUSED)) {
+                    // Android 14/15 allows swiping away ongoing FGS notifications. Wait briefly for the
+                    // dismiss animation to settle, then silently re-post so Pause/Status remains accessible.
+                    serviceScope.launch {
+                        kotlinx.coroutines.delay(150L)
+                        val cur = VpnStateHolder.state.value.status
+                        if (vpnInterface != null && (cur == ProtectionStatus.RUNNING || cur == ProtectionStatus.PAUSED)) {
+                            promoteToForeground(latestSettings)
+                            updateNotification()
+                        }
+                    }
+                    return START_STICKY
+                }
+                if (status == ProtectionStatus.STOPPED) {
+                    stopSelf(startId)
+                    return START_NOT_STICKY
+                }
+                return START_STICKY
+            }
             null -> {
                 // System restarted STICKY service after background kill / OEM cleanup
                 if (!promoteToForeground(latestSettings)) {
@@ -1054,6 +1075,12 @@ class SoraGuardVpnService : VpnService() {
             Intent(this, SoraGuardVpnService::class.java).setAction(ACTION_STOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+        val restorePi = PendingIntent.getService(
+            this,
+            3,
+            Intent(this, SoraGuardVpnService::class.java).setAction(ACTION_RESTORE_NOTIFICATION),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
         val provider = DnsProviders.resolve(settings.dnsProviderId, settings.customDnsUrl)
         val title = if (isPaused) tr(this, "SoraGuard pausiert", "SoraGuard paused") else tr(this, "SoraGuard Schutz aktiv", "SoraGuard active")
         val text = provider.name
@@ -1063,10 +1090,12 @@ class SoraGuardVpnService : VpnService() {
             .setContentTitle(title)
             .setContentText(text)
             .setOngoing(true)
+            .setAutoCancel(false)
             .setSilent(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .setContentIntent(openIntent)
+            .setDeleteIntent(restorePi)
             .addAction(0, toggleLabel, togglePi)
             .addAction(0, tr(this, "Stoppen", "Stop"), stopPi)
             .build()
@@ -1078,6 +1107,7 @@ class SoraGuardVpnService : VpnService() {
         const val ACTION_PAUSE = "com.soraguard.action.PAUSE"
         const val ACTION_RESUME = "com.soraguard.action.RESUME"
         const val ACTION_RELOAD = "com.soraguard.action.RELOAD"
+        const val ACTION_RESTORE_NOTIFICATION = "com.soraguard.action.RESTORE_NOTIFICATION"
 
         private const val CHANNEL_ID = "soraguard_vpn_channel"
         private const val NOTIFICATION_ID = 1001
