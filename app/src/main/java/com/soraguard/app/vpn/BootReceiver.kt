@@ -19,18 +19,31 @@ class BootReceiver : BroadcastReceiver() {
         app.appScope.launch(Dispatchers.IO) {
             try {
                 val settings = app.settingsStore.current()
+                val alwaysOn = SoraGuardVpnService.queryAlwaysOnEnabled(context)
                 val shouldRestore = when (action) {
-                    Intent.ACTION_MY_PACKAGE_REPLACED -> settings.protectionWanted
-                    else -> settings.autoStartOnBoot
+                    Intent.ACTION_MY_PACKAGE_REPLACED ->
+                        settings.protectionWanted || settings.autoStartOnBoot || alwaysOn
+                    else ->
+                        settings.autoStartOnBoot || alwaysOn
                 }
-                if (shouldRestore && VpnService.prepare(context) == null) {
+                val vpnPrepared = runCatching { VpnService.prepare(context) }.getOrNull() == null
+                val started = if (shouldRestore && vpnPrepared) {
                     SoraGuardVpnService.sendCommand(context, SoraGuardVpnService.ACTION_START)
                 } else {
-                    // Refresh widgets after reboot so launchers never keep a stale pre-reboot "Active" badge
+                    false
+                }
+                if (!started) {
+                    // If Android 14/15 blocked background FGS after package replacement, preserve
+                    // protectionWanted=true so MainActivity auto-resumes immediately in foreground.
+                    if (action == Intent.ACTION_MY_PACKAGE_REPLACED && shouldRestore && vpnPrepared && !settings.protectionWanted) {
+                        runCatching { app.settingsStore.update { it.copy(protectionWanted = true) } }
+                    }
+                    // Refresh widgets after reboot/update so launchers never keep a stale "Active" badge
                     SoraGuardWidgetProvider.requestUpdate(context, force = true)
                 }
             } catch (_: Throwable) {
-                // Guard against OEM background-start limits or locked storage
+                // Guard against OEM background-start limits or locked storage;
+                // MainActivity will also auto-restore in foreground on next launch.
             } finally {
                 pending.finish()
             }

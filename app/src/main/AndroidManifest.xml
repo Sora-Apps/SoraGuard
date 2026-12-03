@@ -52,7 +52,7 @@
         <!-- Lokaler VPN-Filterdienst (DNS + DoH/DoT + CNAME + optionaler HTTP/HTTPS-Proxy) -->
         <service
             android:name=".vpn.SoraGuardVpnService"
-            android:exported="false"
+            android:exported="true"
             android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE"
             android:stopWithTask="false">

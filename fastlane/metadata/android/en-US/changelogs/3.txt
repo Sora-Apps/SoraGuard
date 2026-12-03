@@ -1,0 +1,3 @@
+• Fixed automatic protection restore after in-place app updates & reboots: VpnService.onRevoke() during APK replacement no longer clears the desired protection state.
+• Marked SoraGuardVpnService exported=true (strictly protected by BIND_VPN_SERVICE) so Always-On VPN cleanly rebinds after updates and reboots.
+• Hardened MY_PACKAGE_REPLACED restore in BootReceiver plus immediate foreground auto-resume on MainActivity launch for Android 14/15 background FGS restrictions.

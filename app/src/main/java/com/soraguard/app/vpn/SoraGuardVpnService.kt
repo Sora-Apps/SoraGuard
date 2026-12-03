@@ -967,7 +967,11 @@ class SoraGuardVpnService : VpnService() {
     }
 
     override fun onRevoke() {
-        requestStopVpn(clearProtectionWanted = true)
+        // Do NOT clear protectionWanted here: Android invokes onRevoke() right before killing
+        // the old process during in-place APK updates or system VPN handoffs. If another VPN
+        // actually took over, VpnService.prepare() becomes non-null so BootReceiver/MainActivity
+        // will still never steal the VPN back.
+        requestStopVpn(clearProtectionWanted = false)
         super.onRevoke()
     }
 
@@ -1114,9 +1118,9 @@ class SoraGuardVpnService : VpnService() {
                 d.endsWith(".home") || d.endsWith(".3gppnetwork.org")
         }
 
-        fun sendCommand(context: Context, action: String) {
+        fun sendCommand(context: Context, action: String): Boolean {
             val intent = Intent(context, SoraGuardVpnService::class.java).setAction(action)
-            runCatching {
+            return runCatching {
                 when (action) {
                     ACTION_STOP -> {
                         if (VpnStateHolder.state.value.status == ProtectionStatus.STOPPED) {
@@ -1135,11 +1139,12 @@ class SoraGuardVpnService : VpnService() {
                         context.startForegroundService(intent)
                     }
                 }
+                true
             }.onFailure {
                 if (action == ACTION_STOP) {
                     runCatching { context.stopService(intent) }
                 }
-            }
+            }.getOrDefault(false)
         }
     }
 }

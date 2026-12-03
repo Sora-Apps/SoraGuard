@@ -198,8 +198,23 @@ class MainActivity : ComponentActivity() {
             var showWizardManual by rememberSaveable { mutableStateOf(false) }
             var showSelfTestDialog by rememberSaveable { mutableStateOf(false) }
             var autoWizardShownThisSession by rememberSaveable { mutableStateOf(false) }
+            var autoRestoreAttemptedThisSession by rememberSaveable { mutableStateOf(false) }
             val showAlwaysOnConflict by showAlwaysOnConflictState
             val snackbarHostState = remember { SnackbarHostState() }
+
+            LaunchedEffect(settingsLoaded) {
+                if (settingsLoaded && !autoRestoreAttemptedThisSession) {
+                    autoRestoreAttemptedThisSession = true
+                    val shouldAutoResume = settings.protectionWanted ||
+                        com.soraguard.app.vpn.SoraGuardVpnService.queryAlwaysOnEnabled(this@MainActivity)
+                    if (shouldAutoResume &&
+                        vpnState.status == com.soraguard.app.vpn.ProtectionStatus.STOPPED &&
+                        runCatching { VpnService.prepare(this@MainActivity) }.getOrNull() == null
+                    ) {
+                        viewModel.startVpn()
+                    }
+                }
+            }
 
             LaunchedEffect(settingsLoaded, settings.onboardingDismissed) {
                 if (settingsLoaded && !autoWizardShownThisSession && !settings.onboardingDismissed) {

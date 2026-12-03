@@ -1,0 +1,3 @@
+• Automatische Schutz-Wiederherstellung nach App-Updates & Neustarts repariert: Androids onRevoke() beim In-Place-Update löscht den gewünschten Schutzstatus nicht mehr.
+• SoraGuardVpnService für Always-On-VPN-Rebinds sauber exportiert (weiterhin streng durch BIND_VPN_SERVICE geschützt).
+• Robuste Wiederherstellung über BootReceiver (MY_PACKAGE_REPLACED) plus sofortiges Vordergrund-Auto-Resume beim Öffnen von SoraGuard unter Android 14/15.
