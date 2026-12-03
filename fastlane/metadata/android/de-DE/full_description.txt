@@ -1,0 +1,12 @@
+SoraGuard ist ein eigenständiger, systemweiter Werbe-, Tracker- und Malware-Blocker mit App-Firewall und lokalem HTTPS-Kosmetikfilter für Android 8.0–15+ — ganz ohne Root, ohne Cloud, ohne Konto und ohne Telemetrie.
+
+Hauptfunktionen:
+• Systemweiter lokaler DNS-VPN-Schutz (IPv4 & IPv6, ohne Root): Extrem akkuschonendes Os.poll()-VPN (0,0 % Leerlauf-CPU, voller Android-Doze-Standby) mit automatischem System-Bypass für SMS, RCS, IMS, VoWiFi und eSIM.
+• Verschlüsseltes DNS (DoH & DoT): AdGuard DNS, Cloudflare, Quad9, Mullvad oder beliebiger eigener Server (https://, tls://, IPv4/IPv6) sowie 0.0.0.0 / :: oder NXDOMAIN.
+• CNAME-Cloaking-Schutz: Erkennt und blockiert versteckte First-Party-Tracker in DNS-Antworten.
+• Kuratierte Filterlisten & eigene Regeln: Eingebettete AdGuard- & HaGeZi-Listen, überschneidungsfreie Cookie-Hinweise (mit Scroll-Entsperrung) & Popups/Overlays, eigene https://-Listen, eigene AdGuard-Regeln und Live-Regel-/URL-Tester.
+• Lokaler HTTPS-Filter-Proxy & Automatischer Seitenschutz: Erzeugt eine gerätespezifische Root-CA streng lokal (allowBackup=false) für Browser-Kosmetik-CSS, $removeparam-Tracking-Bereinigung, Stealth-Mode (DNT, Sec-GPC, Referer-Kürzung, X-Client-Data strippen), automatischen Pinning-Bypass sowie Automatischen Seitenschutz für Logins, Shops/Kassen und Pflicht-Cookie-Wände.
+• App-Firewall & Live-Protokoll: Jede App einzeln steuerbar (Gefiltert, Ausgenommen, Gesperrt) mit Echtzeit-Protokoll, Burst-Bündelung (×N-Badge) und 1-Klick-Regeln.
+• Multi-Geräte-fähig: Optimiert für Smartphones, Tablets (responsive Navigationsleiste), Google TV / Android TV (z. B. TCL) und Amazon Fire TV Sticks — inkl. TV-Banner, Leanback-Launcher und vollwertiger D-Pad-Fernbedienungs-Steuerung.
+• Statistik, 8-Punkte-Selbsttest & adaptives Widget: 7-/30-Tage-Diagramme, Top-10-Tracker & Top-10-Apps, gespartes Datenvolumen/Ladezeit, Live-8-Punkte-Selbsttest, Schnelleinstellungs-Kachel und adaptives Homescreen-Widget (4×1 Slim Bar bis 2×1 Compact, 0 Hintergrund-Wakeups).
+• 100 % lokal & zweisprachig: Automatisch auf Deutsch und Englisch. Open Source unter GNU GPLv3.

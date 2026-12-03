@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sora-apps.github.io/SoraGuard/sitemap.xml

@@ -1,0 +1,32 @@
+# Build outputs & Gradle cache
+.gradle/
+.kotlin/
+build/
+app/build/
+release-*/
+*.apk
+*.aab
+*.sha256
+update.json
+
+# Local IDE / SDK / OS junk
+local.properties
+.idea/
+*.iml
+*.hprof
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# NEVER commit private release signing keys, certs, or passwords!
+keystore/
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.crt
+*.key

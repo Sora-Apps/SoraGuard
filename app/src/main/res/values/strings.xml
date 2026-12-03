@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SoraGuard</string>
+    <string name="widget_description">Adaptive status bar (4×1) or compact tile (2×1) with live protection stats</string>
+    <string name="widget_status_active">Active</string>
+    <string name="widget_zero" translatable="false">0</string>
+    <string name="widget_zero_kb" translatable="false">0 KB</string>
+    <string name="widget_today_blocked">Blocked today</string>
+    <string name="widget_saved_data">Saved</string>
+    <string name="widget_filtered_label">Filtered</string>
+    <string name="widget_zero_pct">0%</string>
+    <string name="widget_saved_time_default">~0 sec saved</string>
+    <string name="widget_modules_default" translatable="false">DoH · CNAME · HTTPS</string>
+</resources>

@@ -1,0 +1,4 @@
+- Erstes stabiles Release von SoraGuard (v1.0.0): 100 % lokaler Open-Source-Werbeblocker, Tracker-/Malware-Schutz & App-Firewall für Smartphones, Tablets, Google TV & Fire TV (Android 8–15+)
+- Systemweites DNS-VPN (IPv4 & IPv6, 0,0 % Leerlauf-CPU), gepooltes DoT & DoH sowie CNAME-Cloaking-Schutz
+- Über 460.000 eingebettete AdGuard- & HaGeZi-Regeln (549.000+ mit optionalen Listen) inkl. URL-Bereinigung ($removeparam), Echtzeit-Seitenschutz & optionalem HTTPS-Kosmetikproxy
+- 4-Tab-Oberfläche (Schutz, Aktivität, Regeln, Setup), App-Firewall, 8-Punkte-Selbsttest, adaptives 4×1/2×1-Widget, Android-TV-Support & SHA-256-Updater

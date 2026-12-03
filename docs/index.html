@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoraGuard — Open-Source Android Werbeblocker, Privacy Shield &amp; App-Firewall</title>
+  <meta name="description" content="SoraGuard ist ein kostenloser, 100 % lokaler Open-Source-Werbeblocker, Tracker-/Malware-Schutz &amp; App-Firewall für Android 8–15+ – ohne Root, ohne Cloud, ohne Telemetrie." />
+  <meta name="keywords" content="SoraGuard, Android Ad Blocker, Android Werbeblocker ohne Root, DNS VPN, DoH, DoT, CNAME Cloaking, App Firewall, Open Source, GPLv3, Privacy, AdGuard Filter, HaGeZi" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="canonical" href="https://sora-apps.github.io/SoraGuard/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
+
+  <!-- OpenGraph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SoraGuard" />
+  <meta property="og:url" content="https://sora-apps.github.io/SoraGuard/" />
+  <meta property="og:title" content="SoraGuard — On-Device Android Privacy Shield &amp; Ad Blocker" />
+  <meta property="og:description" content="System-wide ad, tracker &amp; malware blocker with per-app firewall and local HTTPS cosmetic proxy for Android 8–15+. No root, no cloud, zero telemetry, GPLv3." />
+  <meta property="og:image" content="https://sora-apps.github.io/SoraGuard/assets/og-banner.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SoraGuard — On-Device Android Privacy Shield &amp; Ad Blocker" />
+  <meta name="twitter:description" content="100% local open-source Android ad/tracker blocker, DoH/DoT DNS VPN &amp; per-app firewall. No root, zero telemetry." />
+  <meta name="twitter:image" content="https://sora-apps.github.io/SoraGuard/assets/og-banner.jpg" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SoraGuard",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "SecurityApplication",
+    "softwareVersion": "1.0.0",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+    "url": "https://sora-apps.github.io/SoraGuard/",
+    "downloadUrl": "https://github.com/Sora-Apps/SoraGuard/releases/latest",
+    "codeRepository": "https://github.com/Sora-Apps/SoraGuard",
+    "description": "Standalone, 100% on-device ad, tracker & malware blocker, DoH/DoT DNS VPN, local HTTPS cosmetic proxy and per-app firewall for Android 8–15+ without root.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Sora-Apps",
+      "url": "https://github.com/Sora-Apps"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SoraGuard Home">
+        <img src="./assets/icon.png" alt="SoraGuard Logo" width="34" height="34" />
+        <span>SoraGuard</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#screenshots" data-i18n="nav_screenshots">Screenshots</a>
+        <a href="#features" data-i18n="nav_features">Funktionen</a>
+        <a href="#compare" data-i18n="nav_compare">Vergleich</a>
+        <a href="#install" data-i18n="nav_install">Installation</a>
+        <a href="#changelog" data-i18n="nav_changelog">Changelog</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm" id="header-download-btn" href="https://github.com/Sora-Apps/SoraGuard/releases/download/v1.0.0/SoraGuard-v1.0.0.apk" data-i18n="nav_download">APK laden</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_pill">Open Source (GPLv3) · Android 8–15+ · 0 % Telemetrie</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero_title_1">Systemweiter Werbe- &amp; Trackerschutz –</span>
+            <span class="gradient-text" data-i18n="hero_title_2">100 % lokal auf deinem Android.</span>
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero_sub">
+            SoraGuard blockiert Werbung, Tracker, Malware und CNAME-Cloaking über ein akkuschonendes lokales DNS-VPN mit verschlüsseltem DoH/DoT, optionalem HTTPS-Kosmetikfilter und App-Firewall — ganz ohne Root, ohne Cloud und ohne Konto.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" id="hero-download-btn" href="https://github.com/Sora-Apps/SoraGuard/releases/download/v1.0.0/SoraGuard-v1.0.0.apk">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="hero-download-label">SoraGuard v1.0.0 herunterladen</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Sora-Apps/SoraGuard" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span data-i18n="hero_github">Quellcode auf GitHub</span>
+            </a>
+          </div>
+
+          <div class="release-meta-bar">
+            <span id="release-meta-text">Universal APK · 6,7 MB · 2026-12-03</span>
+            <button type="button" class="sha-pill" id="copy-sha-btn" data-sha="0b34c0edc8cb5d3e07e95d7d1df6919966d360df81a8c663bf3723aff7724cbc" title="Copy SHA-256">
+              <span>SHA-256: <strong id="sha-short">0b34c0ed…f7724cbc</strong></span>
+              <span id="sha-copy-state" data-i18n="copy_short">Kopieren</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-frame">
+            <img src="./screenshots/01-dashboard.png" alt="SoraGuard Dashboard Screenshot" width="305" height="644" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="metrics-strip" aria-label="Highlights">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">0,0 %</div>
+          <div class="metric-label" data-i18n="metric_cpu">Leerlauf-CPU (Os.poll &amp; Doze)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">100 %</div>
+          <div class="metric-label" data-i18n="metric_local">Lokal · Keine Cloud, kein Konto</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">460k+</div>
+          <div class="metric-label" data-i18n="metric_rules">Eingebettete Regeln (549k+ optional)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">8–15+</div>
+          <div class="metric-label" data-i18n="metric_android">Handy, Tablet, Google TV &amp; Fire TV</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="shots_eyebrow">Einblick in die App</span>
+          <h2 data-i18n="shots_title">Klar, modern &amp; für jedes Display optimiert</h2>
+          <p data-i18n="shots_sub">Aufgenommen auf echter Android-Hardware. Tippe auf einen Screenshot zum Vergrößern.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="shot-card" data-lightbox="./screenshots/01-dashboard.png" data-caption-de="Schutz — Kumiko-Schutzschild, Abwehr nach Technik &amp; Automatischer Echtzeit-Seitenschutz" data-caption-en="Shield — Kumiko Shield, Defense by Technique &amp; Real-Time Automatic Site Protection">
+            <img src="./screenshots/01-dashboard.png" alt="SoraGuard Schutz Tab" loading="lazy" />
+            <span class="shot-title" data-i18n="shot_1_t">Schutz &amp; Echtzeit-Seitenschutz</span>
+            <span class="shot-caption" data-i18n="shot_1_s">Kumiko-Schild, Abwehr nach Technik &amp; Live-Seitenschutz.</span>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox="./screenshots/02-selftest.png" data-caption-de="8-Punkte-Selbsttest — Live-Prüfung von VPN, DoH/DoT, Filtern &amp; Proxy" data-caption-en="8-Point Self-Test — Live probe of VPN, DoH/DoT, filters &amp; proxy">
+            <img src="./screenshots/02-selftest.png" alt="SoraGuard Self-Test" loading="lazy" />
+            <span class="shot-title" data-i18n="shot_2_t">8-Punkte-Selbsttest</span>
+            <span class="shot-caption" data-i18n="shot_2_s">Prüft VPN, DoH/DoT, Filter, Proxy &amp; Akku-Freigabe live.</span>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox="./screenshots/03-stats.png" data-caption-de="Aktivität — 7-/30-Tage-Dual-Kurve, Datenersparnis, Top-Tracker &amp; Live-Protokoll" data-caption-en="Activity — 7/30-day dual-line chart, saved data, top trackers &amp; live log">
+            <img src="./screenshots/03-stats.png" alt="SoraGuard Aktivität" loading="lazy" />
+            <span class="shot-title" data-i18n="shot_3_t">Aktivität &amp; Live-Protokoll</span>
+            <span class="shot-caption" data-i18n="shot_3_s">7-/30-Tage-Kurve, Datenersparnis, Top-Tracker &amp; Live-Log.</span>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox="./screenshots/04-filters.png" data-caption-de="Regeln — Schutzmodule, AdGuard/HaGeZi-Listen, App-Firewall &amp; Regel-Tester" data-caption-en="Rules — Protection modules, AdGuard/HaGeZi lists, App Firewall &amp; Rule Tester">
+            <img src="./screenshots/04-filters.png" alt="SoraGuard Regeln &amp; Filter" loading="lazy" />
+            <span class="shot-title" data-i18n="shot_4_t">Regeln, Listen &amp; App-Firewall</span>
+            <span class="shot-caption" data-i18n="shot_4_s">Schutzmodule, AdGuard/HaGeZi-Listen, Apps &amp; eigene Regeln.</span>
+          </button>
+        </div>
+
+        <p class="gallery-note" data-i18n="shots_lang_note">Screenshots auf Deutsch — SoraGuard passt sich automatisch an deine Systemsprache an (Deutsch &amp; Englisch).</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="feat_eyebrow">Technik ohne Kompromisse</span>
+          <h2 data-i18n="feat_title">Alles drin für echten Datenschutz im Alltag</h2>
+          <p data-i18n="feat_sub">Entwickelt für minimale Akkulast, hohe Stabilität auf Samsung, Pixel, Xiaomi &amp; Co. und volle Kontrolle über deinen Datenverkehr.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-i18n="f1_t">Lokales DNS-VPN (DoH &amp; DoT)</h3>
+            <p data-i18n="f1_d">Kernel-blockierende Os.poll()-Schleife (0,0 % Leerlauf-CPU) mit IPv4 &amp; IPv6, CNAME-Cloaking-Schutz, AdGuard/Cloudflare/Quad9/Mullvad oder eigenem DNS-Server sowie automatischem SMS-/RCS-/VoWiFi-Bypass.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 data-i18n="f2_t">Lokaler HTTPS-Proxy &amp; Stealth-Mode</h3>
+            <p data-i18n="f2_d">Optionaler lokaler Proxy mit gerätespezifischer Root-CA (allowBackup=false) für Kosmetik-CSS im Browser, $removeparam-Tracking-Bereinigung, DNT/Sec-GPC, Referer-Kürzung und automatischem Pinning-Bypass für Banking-Apps.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            </div>
+            <h3 data-i18n="f3_t">Automatischer Seitenschutz</h3>
+            <p data-i18n="f3_d">Erkennt Login-Seiten, Shops/Kassen und Pflicht-Cookie-Wände beim Surfen automatisch und pausiert dort Cookie-/Popup-Filter, damit keine Bestell- oder Anmeldeprozesse hängen bleiben — jede Kategorie einzeln schaltbar.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <h3 data-i18n="f4_t">Per-App-Firewall &amp; Live-Protokoll</h3>
+            <p data-i18n="f4_d">Steuere jede installierte App einzeln (Gefiltert, Ausgenommen, Gesperrt), verfolge DNS- und HTTPS-Anfragen live mit automatischer Burst-Bündelung (×N) und lege Ausnahmen mit einem Tipp an.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </div>
+            <h3 data-i18n="f5_t">AdGuard- &amp; HaGeZi-Filter + Tester</h3>
+            <p data-i18n="f5_d">Kuratierte Listen inkl. überschneidungsfreier Cookie-Hinweise &amp; Popups/Overlays, automatische WLAN-Updates per WorkManager, eigene AdGuard-Regeln und eingebauter Live-Regel- &amp; URL-Tester.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            </div>
+            <h3 data-i18n="f6_t">Multi-Device, Widget &amp; SHA-256-Updater</h3>
+            <p data-i18n="f6_d">Optimiert für Smartphones, Tablets, Google TV &amp; Amazon Fire TV Sticks (Leanback-Banner &amp; D-Pad-Fokus), adaptives 4×1/2×1-Homescreen-Widget, Quick-Settings-Kachel und SHA-256-geprüfter In-App-Updater.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="cmp_eyebrow">Warum SoraGuard?</span>
+          <h2 data-i18n="cmp_title">Auf einen Blick verglichen</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp_col_feat">Eigenschaft</th>
+                <th class="col-soraguard">SoraGuard</th>
+                <th data-i18n="cmp_col_dns">Reines Private DNS</th>
+                <th data-i18n="cmp_col_cloud">Cloud-VPN-Blocker</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp_r1">100 % lokal · kein Server / kein Konto</td>
+                <td class="col-soraguard"><span class="tag-yes">✓</span> <span data-i18n="cmp_yes_local">Ja (GPLv3)</span></td>
+                <td><span class="tag-mid">~</span> <span data-i18n="cmp_ext_dns">Externer Resolver</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_cloud_srv">Server + Abo</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r2">App-Firewall (Apps einzeln sperren/ausnehmen)</td>
+                <td class="col-soraguard"><span class="tag-yes">✓</span> <span data-i18n="cmp_yes">Ja</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_no">Nein</span></td>
+                <td><span class="tag-mid">~</span> <span data-i18n="cmp_part">Teils</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r3">Browser-Kosmetikfilter &amp; Tracking-Parameter ($removeparam)</td>
+                <td class="col-soraguard"><span class="tag-yes">✓</span> <span data-i18n="cmp_yes_opt">Ja (optional)</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_no">Nein</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_no">Nein</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r4">Automatischer Login-, Shop- &amp; Cookie-Wand-Schutz</td>
+                <td class="col-soraguard"><span class="tag-yes">✓</span> <span data-i18n="cmp_yes">Ja</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_no">Nein</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_no">Nein</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r5">Live-Protokoll, 7-/30-Tage-Statistik &amp; 8-Punkte-Selbsttest</td>
+                <td class="col-soraguard"><span class="tag-yes">✓</span> <span data-i18n="cmp_yes">Ja</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_no">Nein</span></td>
+                <td><span class="tag-mid">~</span> <span data-i18n="cmp_limited">Begrenzt</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r6">Kostenlos, werbefrei &amp; 0 Telemetrie</td>
+                <td class="col-soraguard"><span class="tag-yes">✓</span> <span data-i18n="cmp_free">100 % kostenlos</span></td>
+                <td><span class="tag-yes">✓</span> <span data-i18n="cmp_yes">Ja</span></td>
+                <td><span class="tag-no">✗</span> <span data-i18n="cmp_paid">Oft kostenpflichtig</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation & Obtainium -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="inst_eyebrow">In 2 Minuten startklar</span>
+          <h2 data-i18n="inst_title">Schnelle Installation auf jedem Android-Gerät</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="s1_t">Signierte APK herunterladen</h3>
+            <p data-i18n="s1_d">Lade die Universal-APK direkt oben über GitHub Releases herunter (SHA-256-Prüfsumme und Signatur sind offen verifizierbar) und installiere sie.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="s2_t">Einrichtungs-Assistent folgen</h3>
+            <p data-i18n="s2_d">Öffne SoraGuard, aktiviere Akku-Freigabe &amp; VPN-Schutz im geführten Assistenten – danach läuft der Schutz stabil im Hintergrund.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="s3_t">Selbsttest &amp; optionaler HTTPS-Filter</h3>
+            <p data-i18n="s3_d">Prüfe alle 8 Schutzpunkte live im Dashboard. Für Browser-Kosmetikfilter kannst du optional deine lokale Root-CA unter Setup installieren.</p>
+          </div>
+        </div>
+
+        <div class="obtainium-box">
+          <div>
+            <h3 data-i18n="obt_title">Du nutzt Obtainium?</h3>
+            <p data-i18n="obt_desc">Füge einfach die GitHub-URL in Obtainium ein, um neue SoraGuard-Releases automatisch neben dem In-App-Updater zu verfolgen.</p>
+          </div>
+          <div class="code-copy-row">
+            <code class="repo-code">https://github.com/Sora-Apps/SoraGuard</code>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-obt-btn" data-i18n="copy_url">URL kopieren</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Changelog -->
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="chg_eyebrow">Aktive Entwicklung</span>
+          <h2 data-i18n="chg_title">Aktuelle Releases &amp; Änderungen</h2>
+          <p data-i18n="chg_sub">Automatisch synchronisiert mit den offiziellen GitHub Releases.</p>
+        </div>
+
+        <div class="changelog-list" id="changelog-list">
+          <article class="release-card">
+            <div class="release-card-head">
+              <a class="release-tag" href="https://github.com/Sora-Apps/SoraGuard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">SoraGuard v1.0.0</a>
+              <span class="release-date">2026-12-03</span>
+            </div>
+            <ul class="release-bullets">
+              <li>Erstes stabiles Release von SoraGuard: 100 % lokaler Open-Source-Werbeblocker, Tracker-/Malware-Schutz &amp; App-Firewall für Smartphones, Tablets, Google TV &amp; Fire TV (Android 8–15+).</li>
+              <li>Systemweites DNS-VPN (IPv4 &amp; IPv6, 0,0 % Leerlauf-CPU), gepooltes DoT &amp; DoH, CNAME-Cloaking-Schutz &amp; 4-Tab-Oberfläche (Schutz, Aktivität, Regeln, Setup).</li>
+              <li>Über 460.000 eingebettete AdGuard- &amp; HaGeZi-Regeln (549.000+ mit optionalen Listen), URL-Bereinigung ($removeparam), Echtzeit-Seitenschutz &amp; optionaler HTTPS-Kosmetikproxy.</li>
+              <li>Per-App-Firewall, 8-Punkte-Selbsttest, adaptives 4×1/2×1-Homescreen-Widget, Android-TV-Support (Leanback + D-Pad) &amp; signierter SHA-256-In-App-Updater.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 data-i18n="faq_title">Häufige Fragen</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1_q">Warum ist SoraGuard nicht im Google Play Store?</summary>
+            <p data-i18n="q1_a">Google erlaubt im Play Store keine systemweiten Werbeblocker, die Werbung in anderen Apps und Browsern filtern. Deshalb wird SoraGuard komplett offen mit Quellcode und signierten APKs direkt über GitHub Releases verteilt.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q2_q">Warum zeigt Android beim Installieren eine Warnung („Unbekannte Quelle“ / Play Protect)?</summary>
+            <p data-i18n="q2_a">Das ist der normale Android-Sicherheitshinweis für jede App außerhalb des Play Store. Falls Google Play Protect nachfragt, tippe einfach auf „App scannen“ (dauert ca. 1–2 Sek.) oder wähle unter „Weitere Details“ → „Ohne Scan installieren“. Jede SoraGuard-APK ist mit demselben Release-Schlüssel signiert und per SHA-256 &amp; GPLv3-Quellcode verifizierbar.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q3_q">Sammelt SoraGuard Daten oder läuft mein Traffic über fremde Server?</summary>
+            <p data-i18n="q3_a">Nein. Das lokale VPN läuft ausschließlich auf deinem Smartphone – es gibt keine SoraGuard-Server, kein Konto und 0 % Telemetrie. DNS-Anfragen gehen nur direkt verschlüsselt (DoH/DoT) an den von dir gewählten DNS-Anbieter (z. B. AdGuard, Cloudflare, Quad9 oder Mullvad).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q4_q">Wie hoch ist der Akkuverbrauch?</summary>
+            <p data-i18n="q4_a">Extrem gering: SoraGuard nutzt eine echte Kernel-blockierende Os.poll()-Schleife mit 0,0 % Leerlauf-CPU und vollem Android-Doze-Standby. Das lokale VPN verbraucht nur dann minimal Strom, wenn tatsächlich neue DNS-Anfragen gestellt werden.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q5_q">Brauche ich den lokalen HTTPS-Proxy und die Root-CA zwingend?</summary>
+            <p data-i18n="q5_a">Nein – der DNS- &amp; CNAME-Schutz funktioniert sofort ohne CA-Zertifikat und blockiert bereits den Großteil aller Werbung und Tracker. Der optionale HTTPS-Proxy + lokal erzeugte Root-CA (allowBackup=false) lohnt sich zusätzlich, wenn du leere Werbeboxen und Tracking-Parameter direkt in Browsern entfernen möchtest.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="q6_q">Wie bleibe ich auf dem neuesten Stand?</summary>
+            <p data-i18n="q6_a">SoraGuard prüft automatisch gegen offizielle GitHub Releases (HTTPS + SHA-256 + Signaturprüfung) und informiert dich genau einmal pro neuer Version per Pop-up und Benachrichtigung. Alternativ kannst du SoraGuard auch bequem über Obtainium aktualisieren.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-links">
+        <a href="https://github.com/Sora-Apps/SoraGuard" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Sora-Apps/SoraGuard/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/Sora-Apps/SoraGuard/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+        <a href="https://github.com/Sora-Apps/SoraGuard/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-i18n="foot_privacy">Datenschutz (PRIVACY.md)</a>
+        <a href="https://github.com/Sora-Apps/SoraGuard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="foot_license">Lizenz (GPL-3.0)</a>
+      </div>
+      <p class="footer-disclaimer" data-i18n="foot_transparency">
+        Transparenzhinweis: SoraGuard wird von Sora-Apps konzipiert, gesteuert und auf echter Android-Hardware getestet; die Code-Umsetzung erfolgt KI-gestützt. Der gesamte Quellcode liegt offen unter GNU GPLv3. Diese Website setzt 0 Cookies und nutzt kein Tracking.
+      </p>
+      <p class="footer-disclaimer" data-i18n="foot_disclaimer">
+        Unabhängiges, nicht-kommerzielles Open-Source-Projekt ohne Verbindung zu AdGuard, HaGeZi, OISD, Cloudflare, Quad9 oder Mullvad.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Accessible Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+      <img id="lightbox-img" alt="SoraGuard Screenshot" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

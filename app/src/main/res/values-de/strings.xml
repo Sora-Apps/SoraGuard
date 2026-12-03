@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Adaptive Statusleiste (4×1) oder kompakte Kachel (2×1) mit Live-Schutzdaten</string>
+    <string name="widget_status_active">Aktiv</string>
+    <string name="widget_today_blocked">Heute blockiert</string>
+    <string name="widget_saved_data">Gespart</string>
+    <string name="widget_filtered_label">Gefiltert</string>
+    <string name="widget_zero_pct">0 %</string>
+    <string name="widget_saved_time_default">~0 Sek. gespart</string>
+</resources>

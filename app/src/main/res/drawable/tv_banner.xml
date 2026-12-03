@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Matte Obsidian-Slate TV Banner Canvas -->
+    <path android:pathData="M0,0 L320,0 L320,180 L0,180 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="180"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#FF0E131D" android:offset="0.0" />
+                <item android:color="#FF0B0E14" android:offset="0.55" />
+                <item android:color="#FF09131F" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Whisper-thin Kumiko Geometric Lattice Accent -->
+    <path
+        android:pathData="M0,45 L320,45 M0,90 L320,90 M0,135 L320,135 M52,0 L156,180 M156,0 L52,180 M164,0 L268,180 M268,0 L164,180"
+        android:strokeAlpha="0.06"
+        android:strokeColor="#93C5FD"
+        android:strokeWidth="1" />
+
+    <!-- Subtle Top & Bottom Sora-Cyan Precision Hairlines -->
+    <path
+        android:pathData="M24,20 L296,20"
+        android:strokeAlpha="0.22"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1" />
+    <path
+        android:pathData="M24,160 L296,160"
+        android:strokeAlpha="0.16"
+        android:strokeColor="#34D399"
+        android:strokeWidth="1" />
+
+    <!-- Left Focal Emblem: Sculptural Kumiko Shield -->
+    <group
+        android:translateX="40"
+        android:translateY="42">
+        <!-- Outer Smoked Shield Silhouette -->
+        <path
+            android:fillColor="#FF121A28"
+            android:pathData="M48,4 L86,20 L86,52 C86,74 69,89 48,96 C27,89 10,74 10,52 L10,20 Z"
+            android:strokeColor="#38BDF8"
+            android:strokeWidth="2.4" />
+        <!-- Inner Faceted Kumiko Diamond / Asanoha Star -->
+        <path
+            android:fillColor="#FF182436"
+            android:pathData="M48,14 L76,26 L76,50 C76,67 63,79 48,85 C33,79 20,67 20,50 L20,26 Z"
+            android:strokeAlpha="0.55"
+            android:strokeColor="#34D399"
+            android:strokeWidth="1.2" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M48,26 L64,48 L48,70 L32,48 Z M48,26 L48,70 M32,48 L64,48"
+            android:strokeColor="#38BDF8"
+            android:strokeWidth="2" />
+        <path
+            android:fillColor="#FF34D399"
+            android:pathData="M48,43 L53,48 L48,53 L43,48 Z" />
+    </group>
+
+    <!-- Right Clean Brand Marks (Geometric Vector Bars + Crisp Shield Status Pill) -->
+    <!-- Minimal "SORA" + "GUARD" typographic emblem rendered as clean geometric paths -->
+    <group
+        android:translateX="152"
+        android:translateY="64">
+        <!-- Status pill indicator dot -->
+        <path
+            android:fillColor="#FF34D399"
+            android:pathData="M4,8 A4,4 0 1,1 4,0 A4,4 0 1,1 4,8 Z" />
+        <!-- Crisp status bar accent -->
+        <path
+            android:fillColor="#FF38BDF8"
+            android:pathData="M16,2 L92,2 C93.1,2 94,2.9 94,4 C94,5.1 93.1,6 92,6 L16,6 C14.9,6 14,5.1 14,4 C14,2.9 14.9,2 16,2 Z" />
+        <!-- Bold geometric S-O-R-A-G-U-A-R-D wordmark -->
+        <!-- S -->
+        <path android:fillColor="#FFF3F5FA" android:pathData="M2,22 L12,22 L12,25 L5,25 L5,28 L12,28 L12,37 L2,37 L2,34 L9,34 L9,31 L2,31 Z" />
+        <!-- O -->
+        <path android:fillColor="#FFF3F5FA" android:pathData="M16,22 L27,22 L27,37 L16,37 Z M19,25 L19,34 L24,34 L24,25 Z" />
+        <!-- R -->
+        <path android:fillColor="#FFF3F5FA" android:pathData="M31,22 L42,22 L42,31 L38,31 L42,37 L38.5,37 L34.8,31 L34,31 L34,37 L31,37 Z M34,25 L34,28.5 L39,28.5 L39,25 Z" />
+        <!-- A -->
+        <path android:fillColor="#FFF3F5FA" android:pathData="M49,22 L53,22 L58,37 L54.8,37 L53.6,33.5 L48.4,33.5 L47.2,37 L44,37 Z M49.3,30.8 L52.7,30.8 L51,25.5 Z" />
+        <!-- G (Sora-Cyan accent) -->
+        <path android:fillColor="#FF38BDF8" android:pathData="M62,22 L73,22 L73,25 L65,25 L65,34 L70,34 L70,31 L67.5,31 L67.5,28.5 L73,28.5 L73,37 L62,37 Z" />
+        <!-- U -->
+        <path android:fillColor="#FF38BDF8" android:pathData="M77,22 L80,22 L80,34 L85,34 L85,22 L88,22 L88,37 L77,37 Z" />
+        <!-- A -->
+        <path android:fillColor="#FF38BDF8" android:pathData="M95,22 L99,22 L104,37 L100.8,37 L99.6,33.5 L94.4,33.5 L93.2,37 L90,37 Z M95.3,30.8 L98.7,30.8 L97,25.5 Z" />
+        <!-- R -->
+        <path android:fillColor="#FF38BDF8" android:pathData="M107,22 L118,22 L118,31 L114,31 L118,37 L114.5,37 L110.8,31 L110,31 L110,37 L107,37 Z M110,25 L110,28.5 L115,28.5 L115,25 Z" />
+        <!-- D -->
+        <path android:fillColor="#FF38BDF8" android:pathData="M122,22 L130,22 C133,22 135,24.5 135,29.5 C135,34.5 133,37 130,37 L122,37 Z M125,25 L125,34 L129.5,34 C131,34 132,32.5 132,29.5 C132,26.5 131,25 129.5,25 Z" />
+        <!-- Subtle DNS / CNAME / DoH underline rule -->
+        <path
+            android:fillColor="#FF34D399"
+            android:fillAlpha="0.7"
+            android:pathData="M2,46 L42,46 L42,48 L2,48 Z" />
+        <path
+            android:fillColor="#FF94A3B8"
+            android:fillAlpha="0.55"
+            android:pathData="M48,46 L112,46 L112,48 L48,48 Z" />
+    </group>
+</vector>

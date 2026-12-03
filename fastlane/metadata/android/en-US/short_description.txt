@@ -1,0 +1,1 @@
+On-device ad, tracker & malware blocker + app firewall (no root, zero logs)

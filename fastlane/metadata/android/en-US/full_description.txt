@@ -1,0 +1,11 @@
+SoraGuard is a standalone, system-wide ad, tracker, and malware blocker with a per-app firewall and local HTTPS cosmetic proxy for Android 8.0–15+ (smartphones, tablets, Google TV & Amazon Fire TV) — requiring no root, no cloud backend, no account, and zero telemetry.
+
+Key features:
+• System-wide local DNS VPN (IPv4 & IPv6, no root): Ultra-efficient kernel-blocking Os.poll() VPN loop with 0.0% idle CPU and full Android Doze sleep, plus automatic carrier/messaging bypass (SMS, RCS, IMS, VoWiFi, eSIM).
+• Encrypted DNS (Pooled DoT & DoH): Built-in AdGuard DNS, Cloudflare, Quad9, Mullvad, or any custom https://, tls://, or IP resolver, plus 0.0.0.0 / :: or NXDOMAIN blocking modes.
+• CNAME Cloaking Protection: Detects and blocks disguised first-party trackers inside DNS CNAME chains.
+• Curated Filter Lists & Custom Rules: 460,000+ bundled AdGuard & HaGeZi rules (549,000+ with optional lists), dedicated Cookie Notices (with scroll-unlock) and Popups & Overlays lists, custom https:// filter URLs, AdGuard-syntax custom rules, and a built-in live rule & URL tester.
+• Local HTTPS Filter Proxy & Real-Time Automatic Site Protection: Generates a device-unique Root CA strictly on-device (allowBackup=false) for browser cosmetic CSS hiding, $removeparam tracking cleanup, Stealth Mode (DNT, Sec-GPC, referer trimming, X-Client-Data stripping), automatic certificate-pinning bypass, and real-time Automatic Site Protection for logins, shops/checkouts, and mandatory cookie walls.
+• Per-App Firewall & Live Traffic Log: Control every installed app individually (Filtered, Bypassed, Blocked) with real-time per-app traffic logs, burst coalescing (xN badge), and 1-tap allow/block rules.
+• Activity Analytics, 8-Point Self-Test, Widget & TV Support: 7/30-day dual-line charts, Top 10 blocked trackers & apps, estimated saved data/load time, live 8-point protection self-test, Quick Settings tile, adaptive 4×1/2×1 homescreen widget, and native Android TV / Google TV / Fire TV support (Leanback launcher, TV banner & D-Pad focus).
+• 100% On-Device & Bilingual: Automatically adapts to English and German. Open source under GNU GPLv3.
