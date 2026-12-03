@@ -4,7 +4,6 @@
 **Lokaler Privacy- & Werbeschutz sowie App-Firewall für Android**
 
 [![Latest Release](https://img.shields.io/github/v/release/Sora-Apps/SoraGuard?style=flat-square&color=0EA5E9)](https://github.com/Sora-Apps/SoraGuard/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Sora-Apps/SoraGuard/total?style=flat-square&color=10B981)](https://github.com/Sora-Apps/SoraGuard/releases)
 [![Android 8-15+](https://img.shields.io/badge/Android-8.0--15%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/Sora-Apps/SoraGuard/releases/latest)
 [![Obtainium Ready](https://img.shields.io/badge/Obtainium-Ready-7C3AED?style=flat-square)](https://github.com/ImranR98/Obtainium)
 [![License: GPL-3.0](https://img.shields.io/github/license/Sora-Apps/SoraGuard?style=flat-square&color=3B82F6)](./LICENSE)
