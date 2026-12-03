@@ -211,7 +211,7 @@
   };
 
   let currentLang = "de";
-  let latestVersionTag = "v1.0.0";
+  let latestVersionTag = "v1.0.1";
   let latestMeta = { sizeMb: 6.72, date: "2026-12-03" };
   let cachedReleases = [];
 
@@ -233,10 +233,10 @@
 
   const FALLBACK_RELEASES = [
     {
-      name: "SoraGuard v1.0.0",
-      tag_name: "v1.0.0",
+      name: "SoraGuard v1.0.1",
+      tag_name: "v1.0.1",
       published_at: "2026-12-03",
-      html_url: `https://github.com/${REPO}/releases/tag/v1.0.0`,
+      html_url: `https://github.com/${REPO}/releases/tag/v1.0.1`,
       bullets_de: [
         "Erstes stabiles Release von SoraGuard: 100 % lokaler Open-Source-Werbeblocker, Tracker-/Malware-Schutz & App-Firewall für Smartphones, Tablets, Google TV & Fire TV (Android 8–15+).",
         "Systemweites DNS-VPN (IPv4 & IPv6, 0,0 % Leerlauf-CPU), gepooltes DoT & DoH, CNAME-Cloaking-Schutz & 4-Tab-Oberfläche (Schutz, Aktivität, Regeln, Setup).",

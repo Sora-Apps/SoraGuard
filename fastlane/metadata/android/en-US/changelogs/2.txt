@@ -1,0 +1,3 @@
+• Android 15 (One UI 7 & 3-button navigation): Dialog action buttons in the Setup Wizard and Protection Self-Test no longer overlap with the system navigation or status bar.
+• Setup Wizard: Header and progress bar stay cleanly pinned at the top while scrolling.
+• Additional safe-area navigation bar padding for the Live Log detail sheet and tablet/landscape navigation rail.

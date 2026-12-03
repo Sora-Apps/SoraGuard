@@ -16,11 +16,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -179,6 +185,9 @@ fun SoraPanel(
 
 /**
  * Shared responsive dialog surface matching SoraGuard's matte hairline visual language.
+ * Explicitly enforces Android 15+ edge-to-edge safe-drawing insets (status bar, 3-button nav bar,
+ * gesture bar, display cutouts & IME) using both the dialog's own insets and the host Activity's
+ * insets as fallback so dialog buttons never collide with system navigation bars on any OEM.
  */
 @Composable
 fun SoraDialogSurface(
@@ -186,19 +195,35 @@ fun SoraDialogSurface(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val layoutDirection = LocalLayoutDirection.current
+    val hostSafe = WindowInsets.safeDrawing.asPaddingValues()
+    val hostTop = hostSafe.calculateTopPadding()
+    val hostBottom = hostSafe.calculateBottomPadding()
+    val hostStart = hostSafe.calculateStartPadding(layoutDirection)
+    val hostEnd = hostSafe.calculateEndPadding(layoutDirection)
+
     Dialog(
         onDismissRequest = onDismissRequest,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false
+        )
     ) {
+        val dialogSafe = WindowInsets.safeDrawing.asPaddingValues()
+        val padTop = maxOf(dialogSafe.calculateTopPadding(), hostTop) + 16.dp
+        val padBottom = maxOf(dialogSafe.calculateBottomPadding(), hostBottom) + 16.dp
+        val padStart = maxOf(dialogSafe.calculateStartPadding(layoutDirection), hostStart) + 16.dp
+        val padEnd = maxOf(dialogSafe.calculateEndPadding(layoutDirection), hostEnd) + 16.dp
+
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surface,
             border = soraHairlineBorder(),
             tonalElevation = 0.dp,
             modifier = modifier
+                .padding(start = padStart, top = padTop, end = padEnd, bottom = padBottom)
                 .widthIn(max = 560.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp)
         ) {
             Column(
                 modifier = Modifier

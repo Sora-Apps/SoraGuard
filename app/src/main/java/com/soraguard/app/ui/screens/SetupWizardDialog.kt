@@ -102,6 +102,25 @@ fun SetupWizardDialog(
     }
 
     SoraDialogSurface(onDismissRequest = onDismiss) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = ctr("SoraGuard Einrichtung", "SoraGuard Setup"),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = ctr("$oemName · $completedCount von $totalSteps Schritten aktiv", "$oemName · $completedCount of $totalSteps steps active"),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                SoraProgressBar(
+                    progress = completedCount / totalSteps.toFloat(),
+                    color = SoraGuardColors.Emerald,
+                    height = 6.dp
+                )
+
                 val wizardScroll = rememberScrollState()
                 Column(
                     modifier = Modifier
@@ -110,24 +129,6 @@ fun SetupWizardDialog(
                         .soraDpadScroll(wizardScroll),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = ctr("SoraGuard Einrichtung", "SoraGuard Setup"),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = ctr("$oemName · $completedCount von $totalSteps Schritten aktiv", "$oemName · $completedCount of $totalSteps steps active"),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    SoraProgressBar(
-                        progress = completedCount / totalSteps.toFloat(),
-                        color = SoraGuardColors.Emerald,
-                        height = 6.dp
-                    )
 
                     if (isTv) {
                         // TV / Google TV (TCL) / Amazon Fire TV streamlined 2-step DNS-VPN Wizard

@@ -1,0 +1,3 @@
+• Android 15 (One UI 7 & 3-Button-Navigation): Dialog-Buttons im Einrichtungs-Assistenten und Schutz-Selbsttest überlappen nicht mehr mit der Navigations- oder Statusleiste.
+• Einrichtungs-Assistent: Kopfzeile und Fortschrittsbalken bleiben beim Scrollen sauber oben fixiert.
+• Zusätzliche Safe-Area-Abstände im Log-Detail-Sheet und in der Tablet-/Landscape-Navigationsleiste.
